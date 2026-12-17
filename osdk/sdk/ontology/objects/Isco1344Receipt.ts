@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProgramDeliveryLog } from './ProgramDeliveryLog.js';
+import type { Isco1344SchemeEntry } from './Isco1344SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,44 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StaffingRoster {
+export namespace Isco1344Receipt {
   export type PropertyKeys =
-    | 'agencyName'
-    | 'coveragePeriodEnd'
-    | 'coveragePeriodStart'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isApproved'
-    | 'rosterId'
-    | 'totalShifts'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly shiftLogs: ProgramDeliveryLog.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco1344SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AgencyName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly agencyName: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CoveragePeriodEnd'
-     */
-    readonly coveragePeriodEnd: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'CoveragePeriodStart'
-     */
-    readonly coveragePeriodStart: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +70,39 @@ export namespace StaffingRoster {
     /**
      *   property status: active
      *
-     *   display name: 'IsApproved'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isApproved: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RosterId'
+     *   display name: 'ReceiptId'
      */
-    readonly rosterId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'TotalShifts'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalShifts: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace StaffingRoster {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StaffingRoster, StaffingRoster.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco1344Receipt, Isco1344Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StaffingRoster.Props = keyof StaffingRoster.Props,
-  > = $Osdk.Instance<StaffingRoster, OPTIONS, K>;
+    K extends keyof Isco1344Receipt.Props = keyof Isco1344Receipt.Props,
+  > = $Osdk.Instance<Isco1344Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StaffingRoster.Props = keyof StaffingRoster.Props,
+    K extends keyof Isco1344Receipt.Props = keyof Isco1344Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StaffingRoster extends $ObjectTypeDefinition {
+export interface Isco1344Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StaffingRoster';
-  primaryKeyApiName: 'rosterId';
+  apiName: 'Isco1344Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StaffingRoster.ObjectSet;
-    props: StaffingRoster.Props;
-    linksType: StaffingRoster.Links;
-    strictProps: StaffingRoster.StrictProps;
-    requiredProps: 'rosterId';
-    apiName: 'StaffingRoster';
-    description: 'A scheduling roster for welfare agency staff, managed by the administrative actor under governor approval.';
-    displayName: 'Staffing Roster';
+    objectSet: Isco1344Receipt.ObjectSet;
+    props: Isco1344Receipt.Props;
+    linksType: Isco1344Receipt.Links;
+    strictProps: Isco1344Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco1344Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-1344.';
+    displayName: 'ISCO-1344 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,36 +160,24 @@ export interface StaffingRoster extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      shiftLogs: $ObjectMetadata.Link<ProgramDeliveryLog, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco1344SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'rosterId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AgencyName'
+       *   display name: 'CanonicalTargetId'
        */
-      agencyName: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CoveragePeriodEnd'
-       */
-      coveragePeriodEnd: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CoveragePeriodStart'
-       */
-      coveragePeriodStart: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +205,39 @@ export interface StaffingRoster extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsApproved'
+       *   display name: 'OntologyVerificationState'
        */
-      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RosterId'
+       *   display name: 'ReceiptId'
        */
-      rosterId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalShifts'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalShifts: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface StaffingRoster extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.StaffingRoster';
+    rid: 'ri.Isco1344Receipt';
     status: 'ACTIVE';
-    titleProperty: 'rosterId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StaffingRoster = {
+export const Isco1344Receipt = {
   type: 'object',
-  apiName: 'StaffingRoster',
+  apiName: 'Isco1344Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'rosterId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StaffingRoster',
+    rid: 'ri.Isco1344Receipt',
   },
-} satisfies StaffingRoster & { internalDoNotUseMetadata: { rid: string } } as StaffingRoster;
+} satisfies Isco1344Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco1344Receipt;
